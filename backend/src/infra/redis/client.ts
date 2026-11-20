@@ -1,12 +1,13 @@
 import { createClient, type RedisClientType } from "redis";
+import { Config } from "../../config/index.ts";
 
 export function createRedisClient(): RedisClientType {
     const client = createClient({
-        username: 'default',
-        password: 'BZUztq6UVzWZ1SNyBH9S9PxKE8MyKlVB',
+        username: Config.redisUsername,
+        password: Config.redisPassword,
         socket: {
-            host: 'redis-19992.crce219.us-east-1-4.ec2.cloud.redislabs.com',
-            port: 19992
+            host: Config.redisHost,
+            port: Config.redisPort
         }
     });
 

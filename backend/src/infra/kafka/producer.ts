@@ -1,12 +1,8 @@
-import { Kafka } from "kafkajs";
-
-const redpanda = new Kafka({
-    brokers: ["localhost:19092"],
-});
+import { redpanda } from "./client.ts";
 
 const producer = redpanda.producer();
 
-export async function getConnection(topic: string, user: string) {
+export async function produceKafkaMessage(topic: string, user: string) {
     try {
         await producer.connect();
         return async (message: string) => {
@@ -20,7 +16,7 @@ export async function getConnection(topic: string, user: string) {
     }
 }
 
-export async function disconnect() {
+export async function disconnectKafkaProducer() {
     try {
         await producer.disconnect();
     } catch (error) {

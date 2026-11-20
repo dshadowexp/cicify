@@ -1,12 +1,8 @@
-import { Kafka } from "kafkajs";
-
-const redpanda = new Kafka({
-    brokers: ["localhost:19092"],
-});
+import { redpanda } from "./client.ts";
 
 const admin = redpanda.admin();
 
-export async function createTopic(
+export async function createKafkaTopic(
     topic: string,
     partitions?: number,
     replicas?: number
