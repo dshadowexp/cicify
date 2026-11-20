@@ -1,0 +1,26 @@
+{
+  "name": "@cicify/backend",
+  "version": "0.0.0",
+  "description": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --watch ./src/main.ts",
+    "test": "node --test",
+    "build": "tsc",
+    "start": "node dist/main.js"
+  },
+  "keywords": [],
+  "dependencies": {
+    "h3-js": "^4.5.0",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.23.1",
+    "redis": "^6.3.1",
+    "ws": "^8.23.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2"
+  }
+}
