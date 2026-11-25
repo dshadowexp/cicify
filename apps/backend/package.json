@@ -12,14 +12,17 @@
   },
   "keywords": [],
   "dependencies": {
+    "@cicify/shared-types": "^1.0.0",
+    "@cicify/utils": "^1.0.0",
+    "bullmq": "^6.7.10",
     "h3-js": "^4.5.0",
-    "kafkajs": "^2.2.4",
     "pg": "^8.23.1",
     "redis": "^6.3.1",
     "ws": "^8.23.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/node": "^26.6.6",
     "@types/pg": "^8.23.1",
     "@types/ws": "^8.18.2"
   }

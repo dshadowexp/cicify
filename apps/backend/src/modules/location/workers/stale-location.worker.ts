@@ -1,28 +1,27 @@
-import type { DriverLocationRepository } from "../domain/repository/location.repository.ts";
+import type { LocationRepository } from "../domain/repository/location.repository.ts";
 
-export interface StaleLocationWorkerOptions {
-  intervalMs: number;
-  staleAfterMs: number;
-  batchSize: number;
+export interface StaleLocationWorkerDeps {
+    locationRepo: LocationRepository,
+    options: {
+        intervalMs: number;
+        staleAfterMs: number;
+        batchSize: number;
+    }
 }
 
 export class StaleLocationWorker {
     private running = false;
     private timer?: ReturnType<typeof setInterval> | undefined;
-    private readonly repository: DriverLocationRepository;
-    private readonly options: StaleLocationWorkerOptions;
+    private runPromise: Promise<number> | undefined;
+    private readonly deps: StaleLocationWorkerDeps;
 
-    constructor(
-        repository: DriverLocationRepository,
-        // private readonly events: LocationEventPublisher,
-        options: StaleLocationWorkerOptions,
-    ) {
-        this.repository = repository;
-        this.options = options;
+    constructor(deps: StaleLocationWorkerDeps) {
+        this.deps = deps;
     }
 
     start(): void {
-        if (this.running) return;
+        if (this.running) 
+            return;
 
         this.running = true;
 
@@ -30,7 +29,7 @@ export class StaleLocationWorker {
             void this.runOnce().catch((error) => {
                 console.error("Stale location worker failed", error);
             });
-        }, this.options.intervalMs);
+        }, this.deps.options.intervalMs);
     }
 
     async stop(): Promise<void> {
@@ -40,17 +39,35 @@ export class StaleLocationWorker {
             clearInterval(this.timer);
             this.timer = undefined;
         }
+
+        if (this.runPromise) {
+            await this.runPromise;
+        }
     }
 
-    async runOnce(): Promise<void> {
-        const cutoff = Date.now() - this.options.staleAfterMs;
-
-        const driverIds = await this.repository.findStaleDrivers(cutoff,this.options.batchSize);
-
-        for (const driverId of driverIds) {
-            await this.repository.remove(driverId);
-
-            // await this.events.publishLocationStale({driverId, timestamp: Date.now()});
+    async runOnce(): Promise<number> {
+        if (this.runPromise) {
+            return this.runPromise;
         }
+
+        this.runPromise = this.cleanup().finally(() => {
+            this.runPromise = undefined;
+        });
+
+        return this.runPromise;
+    }
+
+    private async cleanup(): Promise<number> {
+        const cutoff = Date.now() - this.deps.options.staleAfterMs;
+
+        const driverIds = await this.deps.locationRepo.findStaleDrivers(cutoff, this.deps.options.batchSize);
+
+        if (driverIds.length === 0) {
+            return 0;
+        }
+
+        const removed = await this.deps.locationRepo.removeStale(driverIds, cutoff);
+
+        return removed;
     }
 }

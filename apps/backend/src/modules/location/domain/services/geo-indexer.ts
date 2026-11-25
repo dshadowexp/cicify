@@ -1,7 +1,18 @@
-import type { GeoCoordinates } from "@common/index.ts";
+import { latLngToCell, gridDisk, UNITS, getHexagonEdgeLengthAvg } from "h3-js";
 
-export interface GeoIndexer {
-    index(coordinates: GeoCoordinates): string;
-    neighbors(indexId: string, rings: number): string[];
-    cellsWithinRadisu(latitude: number, longitude: number, radiusMeters: number): string[]
-}
+export const DRIVER_RES = 8; // ~0.74 km² cells, edge ~460m; good for city dispatch
+
+const EDGE_LENGTH_METERS = getHexagonEdgeLengthAvg(
+    DRIVER_RES,
+    UNITS.m,
+);
+
+export const H3 = {
+    cell: (lat: number, lng: number) => latLngToCell(lat, lng, DRIVER_RES),
+    neighbors: (cell: string, level: number) => gridDisk(cell, level), // cell + k rings around it
+    cellsWithinRadius: (latitude: number, longitude: number, radiusMeters: number): string[] => {
+        const origin = latLngToCell(latitude, longitude, DRIVER_RES);
+        const rings = Math.ceil(radiusMeters / (EDGE_LENGTH_METERS * 0.5)) + 1;
+        return gridDisk(origin, rings);
+    }
+};

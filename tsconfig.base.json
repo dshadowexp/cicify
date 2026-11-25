@@ -19,7 +19,7 @@
         "noUncheckedSideEffectImports":     true,
         "noUnusedLocals":                   true,
         "noUnusedParameters":               true,
-        "erasableSyntaxOnly":               true,
+        "erasableSyntaxOnly":               false,
         "noFallthroughCasesInSwitch":       true,
         "verbatimModuleSyntax":             true,
         "moduleDetection":                  "force",
