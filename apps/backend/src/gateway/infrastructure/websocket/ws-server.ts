@@ -5,7 +5,7 @@ import { WebSocketServer, WebSocket } from "ws";
 import type { Principal } from "@cicify/shared-types";
 import { ConnectionManager } from "../../application/connection-manager.ts";
 import { verifyToken } from "@common/utils/verify-token.ts";
-import type { DriverSession } from "@modules/location/index.ts";
+import type { DriverSession } from "@modules/tracking/index.ts";
 import { createDriverSession } from "@modules/location/application/create-driver-session.ts";
 import type { RedisClientType } from "redis";
 import { sleep } from "@cicify/utils";

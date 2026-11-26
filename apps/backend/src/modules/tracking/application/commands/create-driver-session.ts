@@ -1,5 +1,5 @@
+import type { DriverSession } from "@common/domain/driver-session.ts";
 import type { RedisClientType } from "redis";
-import type { DriverSession } from "../../../common/domain/driver-session.ts";
 
 export async function createDriverSession(redis: RedisClientType, driverUserId: string): Promise<DriverSession> {
     const cell = null;

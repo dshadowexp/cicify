@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "description": "",
   "type": "module",
-  "main": "index.js",
+  "main": "index.ts",
   "scripts": {
     "dev": "node --watch ./src/main.ts",
     "test": "node --test",
@@ -18,8 +18,7 @@
     "h3-js": "^4.5.0",
     "pg": "^8.23.1",
     "redis": "^6.3.1",
-    "ws": "^8.23.0",
-    "zod": "^4.6.7"
+    "ws": "^8.23.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

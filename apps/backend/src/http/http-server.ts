@@ -1,5 +1,7 @@
 import { createServer, type Server, IncomingMessage, ServerResponse } from "node:http";
 import type { ErrorMiddleware, HTTPMethod, Middleware, NextFunction, Route } from "./types.ts";
+import BetterAuthHandler from "./auth-handler.ts";
+import { HttpError } from "./errors.ts";
 
 class HTTPServer {
     private server: Server;
@@ -10,7 +12,12 @@ class HTTPServer {
         this.server = createServer();
         this.routes = [];
 
-        this.server.on("request", (req, res) => {
+        // const betterAuthHandler = BetterAuthHandler({}, {
+        //     baseUrl: new URL(process.env.BETTER_AUTH_URL || ''),
+        // });
+
+        this.server.on("request", async (req, res) => {
+            // await betterAuthHandler(req, res);
             this.runMiddlewares(req, res, 0);
         });
     }
@@ -54,7 +61,6 @@ class HTTPServer {
     }
 
     private runMiddlewares(req: IncomingMessage, res: ServerResponse, index: number) {
-        console.log(index);
         if (this.middlewares.length === 0 || index === this.middlewares.length) {
             const method = (req.method ?? "GET").toLowerCase() as HTTPMethod;
             const url = new URL(req.url ?? "/", `http://${req.headers.host ?? "localhost"}`);
@@ -118,6 +124,15 @@ class HTTPServer {
     }
 
     private errorHandler: ErrorMiddleware = (err, _req, res) => {
+        if (err instanceof HttpError) {
+            res.statusCode = err.statusCode;
+            return res.end(JSON.stringify({
+                status: "error",
+                message: err.message,
+                ...(err.details && { details: err.details })
+            }))
+        }
+
         console.error(err);
         res.statusCode = 500;
         res.end("Internal Server Error");

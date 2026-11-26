@@ -28,3 +28,8 @@ export type Route = {
     path: string;
     handlers: Middleware[];
 };
+
+export type RequestHandler<ReturnType = void> = (
+  incommingMessage: IncomingMessage,
+  serverResponse: ServerResponse,
+) => ReturnType;

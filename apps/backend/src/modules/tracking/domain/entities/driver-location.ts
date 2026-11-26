@@ -1,4 +1,4 @@
-import { geoCoordinatesSchema, geoMetaSchema } from "@common/index.ts";
+import { geoCoordinatesSchema, geoMetaSchema } from "@cicify/shared-types";
 import { z } from "zod";
 
 export const driverLocationSchema = geoMetaSchema.extend({

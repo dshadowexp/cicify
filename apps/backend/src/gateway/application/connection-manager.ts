@@ -6,7 +6,7 @@ import type {
   SubscriptionTopic,
 } from "../domain/gateway-connection.ts";
 import type { RedisClientType } from "redis";
-import type { DriverSession } from "@modules/location/index.ts";
+import type { DriverSession } from "@modules/tracking/index.ts";
 import { MAX_BUFFERED, RATE_LIMIT } from "../constants.ts";
 
 export class ConnectionManager {

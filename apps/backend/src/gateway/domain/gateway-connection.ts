@@ -1,5 +1,5 @@
 import type { Principal } from "@cicify/shared-types";
-import type { DriverSession } from "@modules/location/index.ts";
+import type { DriverSession } from "@modules/tracking/index.ts";
 
 export type SubscriptionTopic =
     | `order:${string}`
